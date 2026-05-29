@@ -1,0 +1,329 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%2345678901234567890123456789012345678901234567890123456789012345678901234567890
+%        1         2         3         4         5         6         7         8
+
+\documentclass[a4paper, 10 pt, conference]{ieeeconf}
+
+\IEEEoverridecommandlockouts
+\overrideIEEEmargins
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+
+% Figures: add files under figures/ (see figures/README.md). Basename only, no extension.
+\newcommand{\includehfrfig}[1]{%
+  \IfFileExists{figures/#1.pdf}{%
+    \includegraphics[width=\linewidth]{figures/#1}%
+  }{%
+    \IfFileExists{figures/#1.png}{%
+      \includegraphics[width=\linewidth]{figures/#1}%
+    }{%
+      \IfFileExists{figures/#1.jpg}{%
+        \includegraphics[width=\linewidth]{figures/#1}%
+      }{%
+        \IfFileExists{figures/#1.jpeg}{%
+          \includegraphics[width=\linewidth]{figures/#1}%
+        }{%
+          \framebox{\parbox{\linewidth}{%
+            \centering\small
+            Placeholder --- add \texttt{figures/#1.pdf} (or .png / .jpg).%
+          }}%
+        }%
+      }%
+    }%
+  }%
+}
+\newcommand{\hfrfigure}[3]{%
+  \begin{figure}[thpb]
+    \centering
+    \includehfrfig{#1}%
+    \caption{#2}
+    \label{#3}
+  \end{figure}%
+}
+
+\title{\LARGE \bf
+Comparative Evaluation of Tracking and Re-Identification Methods for Human-Following Robots
+}
+
+\author{Atit Suraamornkul, Dhamwarich Satapanakul, Patteera Lerdtada, and Thee Kullatee%
+\thanks{The authors are with the Department of Robotics and Artificial Intelligence,
+        Chulalongkorn University, Bangkok, Thailand.}%
+}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+\pagestyle{empty}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{abstract}
+
+Human-Following Robots (HFRs) require continuous estimation of the correct target person rather than generic tracking of all pedestrians in a scene. Although standard multi-object tracking benchmarks provide valuable measures of detection, localization, and association accuracy, they do not directly represent the safety-critical objective of an HFR: maintaining the identity and position of the designated target across occlusion, crowd interaction, and visual ambiguity. This paper presents a target-oriented benchmarking framework for evaluating HFR perception pipelines using synchronized RGB-D and LiDAR data. The benchmark evaluates multiple tracker, sensor, and re-identification configurations, including simple 2D association trackers, motion-based trackers, appearance-assisted trackers, LiDAR-based trackers, and fusion-oriented variants. A custom Following Score is introduced to evaluate HFR suitability using target coverage, permanent identity switching, loss severity, identity stability, and fragmentation. Results show that no single tracker family dominates all conditions. Appearance-assisted vision trackers perform strongly in normal visibility and dense crowd scenarios, while LiDAR-based or fusion-oriented methods become more valuable under severe occlusion. DeepSORT with color-histogram re-identification achieved the best general-purpose balance, with a mean Following Score of 0.9495 and a worst-case score of 0.8643. The results demonstrate that HFR perception should be selected according to scenario failure mode rather than generic tracking accuracy alone.
+
+\end{abstract}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{INTRODUCTION}
+
+Human-Following Robots (HFRs) are autonomous mobile systems designed to detect, track, and follow a specific individual in real time. Unlike general surveillance or traffic-scene tracking, an HFR is not required to track every person equally. Its primary objective is to maintain the identity and position of one designated target person so that the robot can continue following the correct individual across time. This makes the perception problem more target-oriented than conventional multi-object tracking (MOT). A tracker may achieve strong generic MOT performance while still being unsuitable for human following if it temporarily loses the target, fragments the target trajectory into many identities, or permanently switches to a nearby distractor.
+
+Previous studies in MOT provide important foundations for this work. SORT introduced a simple online tracking-by-detection baseline using Kalman filtering and Hungarian assignment~\cite{c1}. DeepSORT extended SORT by adding a deep appearance metric, improving identity consistency during occlusion~\cite{c2}. ByteTrack proposed associating almost every detection box rather than only high-confidence boxes, reducing missed trajectories caused by low-confidence detections~\cite{c3}. OC-SORT further improved SORT-style tracking by addressing error accumulation during occlusion and non-linear motion~\cite{c4}. StrongSORT and BoT-SORT improved appearance-motion association for pedestrian tracking~\cite{c5},~\cite{c6}. These methods are useful baselines for HFR perception, but they are normally evaluated using generic MOT criteria. For HFR use, the most important question is not whether every pedestrian is tracked well, but whether the correct target remains continuously and safely followable.
+
+This paper presents a target-oriented benchmark for evaluating HFR perception pipelines under controlled indoor failure modes. The benchmark uses synchronized RGB-D and LiDAR recordings, manually annotated target bounding boxes, multiple tracker and re-identification configurations, and an HFR-specific Following Score. The scenario design isolates occlusion, crowd density, and visual similarity between the target and distractors. The scope of this paper is limited to perception benchmarking and does not include physical robot control, PID response, wheel actuation, path planning, or obstacle avoidance.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{BENCHMARK DATASET AND SCENARIO DESIGN}
+
+\subsection{Data Collection Setup}
+
+The benchmark dataset was collected to represent indoor rear-view human tracking for an HFR. The sensor platform recorded synchronized data from an Intel RealSense D455 RGB-D camera, a Livox Mid-360 3D LiDAR, and an RPLIDAR A2M12 2D LiDAR. The data acquisition system stored raw RGB-D recordings, LiDAR packets, 2D scan data, timestamp logs, and synchronization metadata. This structure preserves the original sensor measurements and allows later preprocessing, calibration, alignment, and quality checking.
+
+The benchmark was designed around the actual sensing condition of a human-following robot. The target person is located in front of the robot or sensor platform, and the perception pipeline must maintain the target identity over time. This differs from generic pedestrian datasets where the evaluation is often centered on tracking all objects in a fixed camera scene. In this benchmark, the central question is whether the system can continue following the correct person when visual or geometric information becomes ambiguous.
+
+\subsection{Annotation Protocol}
+
+After data collection, the RGB videos were manually annotated using CVAT. Bounding boxes were drawn over the designated target person in each visible frame. The annotations were exported in MOT format so that the tracking outputs and ground-truth data could be compared using a consistent frame-indexed structure.
+
+The annotation process focuses on the target person rather than all pedestrians equally. This target-centered annotation is important because an HFR must maintain the correct target identity, not simply maximize the number of tracked people. Frames in which the target is visible are used to evaluate coverage, identity continuity, loss behavior, reacquisition, and fragmentation. Periods of occlusion are also important because they test whether the tracker can correctly resume the same target identity after temporary disappearance.
+
+\subsection{Scenario Axes}
+
+The benchmark scenarios were designed to isolate common failure modes in indoor human-following. Three primary scenario axes were considered: occlusion, crowd density, and visual similarity.
+
+Occlusion represents whether the target is fully visible, partially blocked, fully occluded, or blocked by an object. Crowd density represents whether the target walks alone, near a small number of people, or inside a denser group. Visual similarity represents whether another person with similar clothing or appearance is present near the target. These axes were selected because they directly affect the stability of target identity.
+
+Table~\ref{tab:scenarios} summarizes the scenario factors used in the benchmark.
+\begin{table}[ht]
+\caption{Scenario Factors Used in the HFR Benchmark}
+\label{tab:scenarios}
+\begin{center}
+\begin{tabular}{p{1.5cm}p{2.2cm}p{2.8cm}}
+\hline
+\textbf{Scenario factor} & \textbf{Levels} & \textbf{HFR failure mode tested} \\
+\hline
+Occlusion & None, partial, full, object-based & Target loss and reacquisition \\
+Crowd density & Low, medium, high & Association ambiguity \\
+Visual similarity & Absent, present & Identity confusion \\
+Sensor modality & Vision, LiDAR, fusion & Modality-specific robustness \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+Fig.~\ref{fig:scenario_taxonomy} illustrates how these factors combine into the scenario taxonomy used for dataset collection.
+\hfrfigure{fig02_scenario_taxonomy_matrix}{Scenario taxonomy matrix showing dataset examples across occlusion and crowd-density levels.}{fig:scenario_taxonomy}
+
+The scenario set therefore evaluates not only whether a tracker can produce bounding boxes, but whether it can preserve the correct target identity under realistic indoor disturbances.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{BENCHMARKING PIPELINE AND CONFIGURATIONS}
+
+\subsection{End-to-End Benchmark Pipeline}
+
+The benchmarking pipeline treats tracking as part of a complete human-following perception pipeline rather than as an isolated generic tracking problem. RGB and depth data from the RGB-D camera, together with 3D LiDAR data, are first aligned through the synchronization process. A LiDAR-to-camera extrinsic transformation is then applied so that LiDAR points and tracked centroids can be projected consistently into the RGB image plane.
+
+Once calibration is available, each synchronized run is processed frame by frame. For every frame, the RGB image is passed through a person detector, while the corresponding LiDAR point cloud is filtered and clustered to produce three-dimensional observations of candidate human-sized objects. These LiDAR observations are tracked across time, projected into the image, and associated with image detections. Depending on the selected configuration, re-identification cues from image appearance, point-cloud structure, or both are attached before the association step. The output of the pipeline is a set of tracked person detections with persistent IDs, together with visual overlays and structured result files for later analysis. Fig.~\ref{fig:benchmark_flow} summarizes this end-to-end evaluation flow.
+
+\hfrfigure{fig01_benchmark_flow}{End-to-end benchmark evaluation flow from tracking outputs and calibration data to target-oriented Following Score computation.}{fig:benchmark_flow}
+
+A key design decision was to build lightweight wrappers around official upstream implementations rather than rewriting each method from scratch. This reduces the risk of introducing undocumented implementation changes into widely used baselines. Experimentally, it also makes the comparison more credible because the benchmarked methods remain close to their original published behavior while receiving standardized inputs and producing standardized outputs.
+
+\subsection{Tracker Families}
+
+The evaluated configurations include several tracker families. Simple 2D association baselines include IoU tracking and SORT. These methods establish how far simple overlap or motion-based association can go under indoor HFR conditions. Detection-confidence-based tracking is represented by ByteTrack, which recovers objects using lower-confidence detection boxes. Motion-robust tracking is represented by OC-SORT, which improves SORT-style tracking under occlusion and non-linear motion.
+
+Appearance-assisted trackers include DeepSORT, StrongSORT, and BoT-SORT. LiDAR-based trackers include AB3DMOT-style 3D tracking~\cite{c8}, SimpleTrack-style tracking, and a LiDAR Kalman tracker. Fusion-oriented configurations combine visual detections, image appearance, LiDAR geometry, and point-cloud appearance cues to improve identity persistence.
+
+Table~\ref{tab:configs} groups the evaluated tracker and Re-ID configurations by their main association cue.
+\begin{table}[ht]
+\caption{Tracker and Re-Identification Configuration Groups}
+\label{tab:configs}
+\begin{center}
+\begin{tabular}{p{2.0cm}p{2.2cm}p{2.4cm}}
+\hline
+\textbf{Group} & \textbf{Examples} & \textbf{Main cue} \\
+\hline
+Simple 2D & IoU, SORT & Image overlap and motion \\
+Conf.-based & ByteTrack & High/low-conf. detections \\
+Motion-robust & OC-SORT & Observation-centered recovery \\
+Appearance & DeepSORT, StrongSORT, BoT-SORT & Image appearance + motion \\
+LiDAR-based & AB3DMOT, SimpleTrack, LiDAR Kalman & 3D geometry \\
+Fusion & LiDAR Kalman fusion, fused DeepSORT & Geometry + appearance \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+\subsection{Re-Identification Backends}
+
+The benchmark supports multiple Re-ID backends. The simplest configuration uses no Re-ID, relying only on motion or geometric association. A lightweight color-histogram method serves as a low-cost visual appearance cue. FastReID~\cite{c7} is used as a learned image-based Re-ID encoder. For LiDAR-based identity cues, a PointNet-style~\cite{c9} point-cloud Re-ID module encodes geometric structure from point-cloud observations.
+
+\subsection{Viable Configuration Set}
+
+Not all tracker and Re-ID combinations are technically meaningful. Some trackers do not accept external Re-ID features. Some LiDAR-based trackers rely on 3D observations and cannot directly use image-only association without a projection and matching step. Therefore, only viable configurations were evaluated. Each viable configuration was executed on the same scenario set so that performance differences could be attributed to tracking, association, and Re-ID behavior rather than inconsistent preprocessing.
+
+The benchmark design standardizes three aspects: synchronized input data, tracker execution format, and target-oriented output evaluation. This allows vision-only, LiDAR-only, and fusion-based configurations to be compared under a shared HFR scenario.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{TARGET-ORIENTED EVALUATION METRICS}
+
+\subsection{Limitation of Generic MOT Metrics for HFR}
+
+Standard MOT metrics such as MOTA, MOTP, IDF1, and HOTA are valuable for evaluating multi-object tracking systems. CLEAR MOT metrics established a widely used framework for measuring tracking accuracy and precision~\cite{c10}. HOTA was later introduced to better balance detection, association, and localization performance~\cite{c11}. MOTChallenge further standardized benchmark evaluation for pedestrian tracking~\cite{c12}.
+
+However, these generic metrics do not fully capture the operational objective of a human-following robot. A tracker can perform well on all pedestrians while still being unsafe for HFR if it permanently switches from the designated target to another person. Conversely, a tracker may ignore non-target pedestrians but still be highly effective for HFR if it preserves the correct target identity and reacquires the target after occlusion. Therefore, this paper uses a target-oriented evaluation method that focuses on the designated person.
+
+\subsection{Target-Oriented Metrics}
+
+The benchmark evaluates only the target person in visible target frames. The following target-oriented metrics are used.
+
+\textit{Target coverage} measures the fraction of visible target frames in which the target is assigned a valid track. \textit{Loss severity} measures how long and how frequently the target is lost. \textit{Permanent ID switch} measures whether the tracker changes from the target to another person and does not recover. \textit{Reacquisition consistency} measures whether the same target ID returns after occlusion or temporary loss. \textit{Identity stability} measures whether the target track avoids unnecessary ID flicker. \textit{Fragmentation} measures whether one physical target is broken into many short track segments.
+
+\subsection{Following Score}
+
+To summarize HFR suitability, a Following Score is defined as a weighted target-oriented score. The score is not intended to replace generic MOT metrics; it evaluates whether a perception pipeline is suitable for the behavior required by a human-following robot.
+
+Table~\ref{tab:score} lists the components and weights used to compute the Following Score.
+\begin{table}[ht]
+\caption{Following Score Components}
+\label{tab:score}
+\begin{center}
+\begin{tabular}{p{2.0cm}p{0.9cm}p{3.5cm}}
+\hline
+\textbf{Component} & \textbf{Weight} & \textbf{Desired behavior} \\
+\hline
+Target coverage & 35\% & Target detected and assigned a track \\
+Perm. ID switch penalty & 25\% & Tracker does not follow wrong person \\
+Loss severity penalty & 20\% & Target loss is short and infrequent \\
+Identity stability & 15\% & Target ID remains stable over time \\
+Fragmentation penalty & 5\% & Target trajectory not split repeatedly \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+The Following Score is computed as
+\begin{equation}
+S_F = 0.35C + 0.25(1-P) + 0.20(1-L) + 0.15I + 0.05(1-F),
+\end{equation}
+where $C$ is target coverage, $P$ is the normalized permanent ID-switch penalty, $L$ is normalized loss severity, $I$ is identity stability, and $F$ is normalized fragmentation. All components are scaled to $[0,1]$, where a higher final score indicates better HFR suitability.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{RESULTS AND DISCUSSION}
+
+\subsection{Overall Configuration Performance}
+
+The benchmark results show that no single tracker family dominates across all scenarios. Performance depends strongly on the dominant failure mode. In normal visibility, appearance-assisted vision trackers are generally strong because the target remains visible and image appearance can stabilize identity. In severe occlusion, LiDAR-based and fusion-oriented trackers become more competitive. In dense crowds, appearance-based association becomes important, but LiDAR-only association may become ambiguous when nearby clusters merge or split.
+
+The best general-purpose configuration was DeepSORT with color-histogram Re-ID. This configuration achieved a mean Following Score of 0.9495 and a worst-case scenario score of 0.8643. Its strong performance suggests that a lightweight appearance cue can be highly effective when combined with a mature motion-association tracker. Although learned Re-ID features are more expressive, color-histogram cues can remain stable and computationally simple in controlled indoor environments where clothing color is a strong identity signal.
+
+Table~\ref{tab:top_configs} summarizes the strongest configuration roles observed in the benchmark.
+\begin{table}[ht]
+\caption{Summary of Top Configuration Roles}
+\label{tab:top_configs}
+\begin{center}
+\begin{tabular}{p{1.8cm}p{2.2cm}p{2.6cm}}
+\hline
+\textbf{Benchmark role} & \textbf{Configuration} & \textbf{Score / observation} \\
+\hline
+General default & DeepSORT + Color Hist. & Mean 0.9495, worst 0.8643 \\
+Dense crowd & DeepSORT + Color Hist. & 0.9395 \\
+Dense crowd alt. & StrongSORT + Color Hist. & 0.9385 \\
+Severe occlusion & LiDAR Kalman + Color Hist. & 0.9318 \\
+Severe occ. alt. & LiDAR Kalman + FastReID & 0.9312 \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+These results indicate that the best configuration is not necessarily the most complex fusion stack. Instead, the most practical default is the configuration that preserves target identity across the widest range of evaluated indoor scenarios.
+
+Fig.~\ref{fig:robustness_pareto} compares the mean and worst-case Following Scores of the evaluated configurations.
+\hfrfigure{fig03_robustness_pareto}{General robustness Pareto comparison of mean Following Score and worst-case Following Score across evaluated configurations.}{fig:robustness_pareto}
+
+\subsection{Scenario-Level Performance}
+
+In low-occlusion scenarios, vision-based trackers benefit from continuous target visibility. Bounding boxes remain stable, motion prediction remains valid, and appearance cues can be compared across adjacent frames. Under these conditions, DeepSORT, StrongSORT, and BoT-SORT variants generally perform well.
+
+In dense crowd scenarios, target identity becomes more difficult because several people may overlap or cross paths. Motion-only trackers are more vulnerable because the target and distractor can exchange positions or produce similar trajectories. The best dense-crowd results came from DeepSORT and StrongSORT with color-histogram Re-ID.
+
+In severe occlusion scenarios, image-based trackers degrade because the detector may not produce a valid target box for several frames. LiDAR-based and fusion-oriented methods are more robust because 3D geometry may still preserve partial spatial continuity even when the RGB view is degraded.
+
+In visually similar-subject scenarios, Re-ID becomes both useful and risky. A strong Re-ID cue can preserve target identity, but weak appearance cues can confuse the target with a similar distractor. This confirms that HFR perception cannot rely solely on one sensing modality in all conditions.
+
+\subsection{Following Score Calibration}
+
+To interpret the Following Score, the benchmark analyzed configurations with zero permanent ID switches. This subset is important because permanent target switching is considered a severe HFR failure. In the zero-permanent-switch subset, the median Following Score was 0.969, the 25th percentile was 0.931, and the 5th percentile was 0.847. From this distribution, a score of approximately 0.925 can be treated as a strong-performance threshold. A score around 0.85 may still be acceptable in difficult occlusion scenarios if permanent target switching is avoided. Fig.~\ref{fig:following_distribution} shows the zero-permanent-switch score distribution.
+
+\hfrfigure{fig04_following_distribution}{Distribution of Following Scores among runs with zero permanent target identity switches.}{fig:following_distribution}
+
+\subsection{Failure Mode Analysis}
+
+The benchmark identifies several recurring failure modes. \textit{Temporary target loss} occurs when the detector fails during occlusion, motion blur, or low-confidence frames. \textit{Permanent ID switch} occurs when a distractor crosses the target path and the tracker continues with the wrong person. \textit{Track fragmentation} occurs when repeated detection gaps split one target trajectory into many short IDs. \textit{False reacquisition} occurs when the tracker resumes after occlusion but assigns the target ID to a different person. \textit{LiDAR ambiguity} occurs when nearby point-cloud clusters merge or split in crowded conditions.
+
+\subsection{Vision, LiDAR, and Fusion Comparison}
+
+A key result is that measured occlusion severity explains performance better than nominal scenario labels. Vision-family performance decreases strongly as occlusion severity increases. The correlation between best vision-family score and occlusion severity was $-0.73$. In contrast, LiDAR-family performance was less sensitive to occlusion severity, with a correlation of $-0.18$. The LiDAR advantage over vision increased with occlusion severity, with a correlation of $+0.44$. Fig.~\ref{fig:family_vs_severity} compares these trends across tracker families.
+
+\hfrfigure{09_family_vs_severity_side_by_side_combined_sim}{Relationship between measured occlusion severity and Following Score across tracker families.}{fig:family_vs_severity}
+
+This does not mean that LiDAR is always better than vision. In normal visibility and dense visual scenes, image appearance provides strong identity cues. However, as visual occlusion becomes the dominant failure mode, LiDAR and fusion-based configurations become more valuable.
+
+\subsection{Practical Configuration Recommendations}
+
+For normal indoor following, DeepSORT with color-histogram Re-ID provides the best balance of simplicity, identity stability, and robustness. For dense pedestrian scenes, appearance-assisted trackers are preferred because identity cues help distinguish the target from nearby people. For severe occlusion, LiDAR Kalman or fusion-oriented tracking should be considered because geometric continuity reduces dependence on continuous RGB visibility. For visually similar users, stronger or multimodal Re-ID is required. For computationally constrained systems, color-histogram Re-ID provides a lightweight appearance cue before deploying heavier learned Re-ID models.
+
+These recommendations suggest that the perception pipeline should be selected according to the dominant expected failure mode rather than by a single global ranking.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{CONCLUSION}
+
+This paper presented a target-oriented benchmarking framework for evaluating human-following robot perception pipelines. The benchmark uses synchronized RGB-D and LiDAR data, controlled indoor scenarios, multiple tracker and Re-ID configurations, and an HFR-specific Following Score. Unlike generic MOT evaluation, the proposed evaluation focuses on whether the designated target person remains continuously followable across occlusion, crowd interaction, and visual similarity.
+
+The results show that no single tracker family dominates all conditions. Appearance-assisted vision trackers perform strongly in normal visibility and dense crowd scenarios, while LiDAR-based and fusion-oriented methods become more valuable under severe occlusion. DeepSORT with color-histogram Re-ID achieved the best general-purpose balance, with a mean Following Score of 0.9495 and a worst-case score of 0.8643.
+
+Future work will expand the dataset, increase the diversity of indoor environments, evaluate onboard real-time performance, and integrate the benchmarked perception pipeline with physical robot-following behavior. Additional work should investigate stronger multimodal Re-ID methods combining image appearance, depth geometry, and point-cloud structure for more reliable target reacquisition.
+
+\addtolength{\textheight}{-8cm}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section*{ACKNOWLEDGMENT}
+
+The authors would like to thank Assoc.\ Prof.\ Ronnapee Chaichaowarat, Ph.D., and Jing Tang, D.Eng., for their guidance and advice throughout the development and evaluation of the human-following robot perception benchmark.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{thebibliography}{99}
+
+\bibitem{c1} A. Bewley, Z. Ge, L. Ott, F. Ramos, and B. Upcroft, ``Simple online and realtime tracking,'' in \textit{Proc. IEEE Int. Conf. Image Processing (ICIP)}, Phoenix, AZ, USA, 2016, pp. 3464--3468, doi: 10.1109/ICIP.2016.7533003.
+
+\bibitem{c2} N. Wojke, A. Bewley, and D. Paulus, ``Simple online and realtime tracking with a deep association metric,'' in \textit{Proc. IEEE Int. Conf. Image Processing (ICIP)}, Beijing, China, 2017, pp. 3645--3649, doi: 10.1109/ICIP.2017.8296962.
+
+\bibitem{c3} Y. Zhang, P. Sun, Y. Jiang, D. Yu, F. Weng, Z. Yuan, P. Luo, W. Liu, and X. Wang, ``ByteTrack: Multi-object tracking by associating every detection box,'' in \textit{Proc. European Conf. Computer Vision (ECCV)}, 2022, pp. 1--21, doi: 10.1007/978-3-031-20047-2\_1.
+
+\bibitem{c4} J. Cao, J. Pang, X. Weng, R. Khirodkar, and K. Kitani, ``Observation-centric SORT: Rethinking SORT for robust multi-object tracking,'' in \textit{Proc. IEEE/CVF Conf. Computer Vision and Pattern Recognition (CVPR)}, 2023, pp. 9686--9696.
+
+\bibitem{c5} Y. Du, Y. Song, B. Yang, and Y. Zhao, ``StrongSORT: Make DeepSORT great again,'' \textit{IEEE Trans. Multimedia}, vol.~25, pp. 8725--8737, 2023, doi: 10.1109/TMM.2023.3240881.
+
+\bibitem{c6} N. Aharon, R. Orfaig, and B.-Z. Bobrovsky, ``BoT-SORT: Robust associations multi-pedestrian tracking,'' arXiv preprint arXiv:2206.14651, 2022.
+
+\bibitem{c7} L. He, X. Liao, W. Liu, X. Liu, P. Cheng, and T. Mei, ``FastReID: A PyTorch toolbox for general instance re-identification,'' arXiv preprint arXiv:2006.02631, 2020.
+
+\bibitem{c8} X. Weng, J. Wang, D. Held, and K. Kitani, ``3D multi-object tracking: A baseline and new evaluation metrics,'' in \textit{Proc. IEEE/RSJ Int. Conf. Intelligent Robots and Systems (IROS)}, 2020, pp. 10359--10366, doi: 10.1109/IROS45743.2020.9341164.
+
+\bibitem{c9} C. R. Qi, H. Su, K. Mo, and L. J. Guibas, ``PointNet: Deep learning on point sets for 3D classification and segmentation,'' in \textit{Proc. IEEE Conf. Computer Vision and Pattern Recognition (CVPR)}, Honolulu, HI, USA, 2017, pp. 77--85, doi: 10.1109/CVPR.2017.16.
+
+\bibitem{c10} K. Bernardin and R. Stiefelhagen, ``Evaluating multiple object tracking performance: The CLEAR MOT metrics,'' \textit{EURASIP Journal on Image and Video Processing}, vol.~2008, Article ID 246309, 2008, doi: 10.1155/2008/246309.
+
+\bibitem{c11} J. Luiten, A. Osep, P. Dendorfer, P. H. S. Torr, A. Geiger, L. Leal-Taix\'e, and B. Leibe, ``HOTA: A higher order metric for evaluating multi-object tracking,'' \textit{International Journal of Computer Vision}, vol.~129, no.~2, pp. 548--578, 2021, doi: 10.1007/s11263-020-01375-2.
+
+\bibitem{c12} L. Leal-Taix\'e, A. Milan, I. Reid, S. Roth, and K. Schindler, ``MOTChallenge 2015: Towards a benchmark for multi-target tracking,'' arXiv preprint arXiv:1504.01942, 2015.
+
+\end{thebibliography}
+
+\end{document}
