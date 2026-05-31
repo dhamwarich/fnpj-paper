@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.5.29)  29 MAY 2026 14:16
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.5.29)  29 MAY 2026 22:55
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -222,6 +222,10 @@ File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
 \Gin@req@height=\dimen181
 \Gin@req@width=\dimen182
 )
+(/usr/local/texlive/2026basic/texmf-dist/tex/latex/url/url.sty
+\Urlmuskip=\muskip18
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
 (/usr/local/texlive/2026basic/texmf-dist/tex/latex/l3backend/l3backend-pdftex.d
 ef
 File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
@@ -229,20 +233,20 @@ File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 ) (./root.aux)
 \openout1 = `root.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 56.
-LaTeX Font Info:    ... okay on input line 56.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 56.
-LaTeX Font Info:    ... okay on input line 56.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 56.
-LaTeX Font Info:    ... okay on input line 56.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 56.
-LaTeX Font Info:    ... okay on input line 56.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 56.
-LaTeX Font Info:    ... okay on input line 56.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 56.
-LaTeX Font Info:    ... okay on input line 56.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 56.
-LaTeX Font Info:    ... okay on input line 56.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 59.
+LaTeX Font Info:    ... okay on input line 59.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 59.
+LaTeX Font Info:    ... okay on input line 59.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 59.
+LaTeX Font Info:    ... okay on input line 59.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 59.
+LaTeX Font Info:    ... okay on input line 59.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 59.
+LaTeX Font Info:    ... okay on input line 59.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 59.
+LaTeX Font Info:    ... okay on input line 59.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 59.
+LaTeX Font Info:    ... okay on input line 59.
 
 (/usr/local/texlive/2026basic/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
@@ -268,12 +272,12 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
 e
 ))
-LaTeX Font Info:    Trying to load font information for U+msa on input line 58.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 61.
 
  (/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 58.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 61.
 
 
 (/usr/local/texlive/2026basic/texmf-dist/tex/latex/amsfonts/umsb.fd
@@ -283,32 +287,32 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 
 
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 106--106
+Underfull \hbox (badness 10000) in paragraph at lines 109--109
 []\OT1/ptm/b/n/8 Scenario
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 106--107
+Underfull \hbox (badness 10000) in paragraph at lines 109--110
 []\OT1/ptm/b/n/8 HFR fail-ure mode
  []
 
 
-Underfull \hbox (badness 3942) in paragraph at lines 109--109
+Underfull \hbox (badness 3942) in paragraph at lines 112--112
 []\OT1/ptm/m/n/8 Crowd den-
  []
 
 
-Underfull \hbox (badness 1596) in paragraph at lines 110--110
+Underfull \hbox (badness 1596) in paragraph at lines 113--113
 []\OT1/ptm/m/n/8 Visual sim-i-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 111--111
+Underfull \hbox (badness 10000) in paragraph at lines 114--114
 []\OT1/ptm/m/n/8 Sensor
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 111--112
+Underfull \hbox (badness 10000) in paragraph at lines 114--115
 []\OT1/ptm/m/n/8 Modality-specific
  []
 
@@ -316,97 +320,97 @@ Underfull \hbox (badness 10000) in paragraph at lines 111--112
 File: figures/fig02_scenario_taxonomy_matrix.png Graphic file (type png)
 <use figures/fig02_scenario_taxonomy_matrix.png>
 Package pdftex.def Info: figures/fig02_scenario_taxonomy_matrix.png  used on in
-put line 118.
+put line 121.
 (pdftex.def)             Requested size: 245.71811pt x 127.77385pt.
 <figures/fig01_benchmark_flow.png, id=12, 708.6475pt x 513.92pt>
 File: figures/fig01_benchmark_flow.png Graphic file (type png)
 <use figures/fig01_benchmark_flow.png>
 Package pdftex.def Info: figures/fig01_benchmark_flow.png  used on input line 1
-31.
+34.
 (pdftex.def)             Requested size: 245.71811pt x 178.19655pt.
 [2 <./figures/fig02_scenario_taxonomy_matrix.png> <./figures/fig01_benchmark_fl
 ow.png>]
-Underfull \hbox (badness 3058) in paragraph at lines 139--140
+Underfull \hbox (badness 3058) in paragraph at lines 142--143
 \OT1/ptm/m/n/10 SORT, and BoT-SORT. LiDAR-based track-ers in-clude
  []
 
 
-Underfull \hbox (badness 2913) in paragraph at lines 150--151
+Underfull \hbox (badness 2913) in paragraph at lines 153--154
 []\OT1/ptm/m/n/8 Image over-lap and
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 151--152
+Underfull \hbox (badness 10000) in paragraph at lines 154--155
 []\OT1/ptm/m/n/8 High/low-conf.
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 152--153
+Underfull \hbox (badness 10000) in paragraph at lines 155--156
 []\OT1/ptm/m/n/8 Observation-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 153--153
+Underfull \hbox (badness 10000) in paragraph at lines 156--156
 []\OT1/ptm/m/n/8 DeepSORT,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 153--153
+Underfull \hbox (badness 10000) in paragraph at lines 156--156
 \OT1/ptm/m/n/8 Strong-SORT,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 154--154
+Underfull \hbox (badness 10000) in paragraph at lines 157--157
 []\OT1/ptm/m/n/8 AB3DMOT,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 154--154
+Underfull \hbox (badness 10000) in paragraph at lines 157--157
 \OT1/ptm/m/n/8 Sim-ple-Track,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 201--201
+Underfull \hbox (badness 10000) in paragraph at lines 204--204
 []\OT1/ptm/m/n/8 Loss sever-ity
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 203--203
+Underfull \hbox (badness 10000) in paragraph at lines 206--206
 []\OT1/ptm/m/n/8 Fragmentation
  []
 
 [3]
-Underfull \hbox (badness 10000) in paragraph at lines 231--231
+Underfull \hbox (badness 10000) in paragraph at lines 234--234
 []\OT1/ptm/b/n/8 Benchmark
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 233--233
+Underfull \hbox (badness 10000) in paragraph at lines 236--236
 []\OT1/ptm/m/n/8 DeepSORT +
  []
 
 
-Underfull \hbox (badness 4378) in paragraph at lines 233--234
+Underfull \hbox (badness 4378) in paragraph at lines 236--237
 []\OT1/ptm/m/n/8 Mean 0.9495, worst
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 234--234
+Underfull \hbox (badness 10000) in paragraph at lines 237--237
 []\OT1/ptm/m/n/8 DeepSORT +
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 235--235
+Underfull \hbox (badness 10000) in paragraph at lines 238--238
 []\OT1/ptm/m/n/8 Dense crowd
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 235--235
+Underfull \hbox (badness 10000) in paragraph at lines 238--238
 []\OT1/ptm/m/n/8 StrongSORT +
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 236--236
+Underfull \hbox (badness 10000) in paragraph at lines 239--239
 []\OT1/ptm/m/n/8 Severe
  []
 
@@ -414,14 +418,14 @@ Underfull \hbox (badness 10000) in paragraph at lines 236--236
 File: figures/fig03_robustness_pareto.png Graphic file (type png)
 <use figures/fig03_robustness_pareto.png>
 Package pdftex.def Info: figures/fig03_robustness_pareto.png  used on input lin
-e 246.
+e 249.
 (pdftex.def)             Requested size: 245.71811pt x 166.37476pt.
 [4 <./figures/fig03_robustness_pareto.png>]
 <figures/fig04_following_distribution.png, id=30, 686.565pt x 346.896pt>
 File: figures/fig04_following_distribution.png Graphic file (type png)
 <use figures/fig04_following_distribution.png>
 Package pdftex.def Info: figures/fig04_following_distribution.png  used on inpu
-t line 262.
+t line 265.
 (pdftex.def)             Requested size: 245.71811pt x 124.152pt.
 <figures/09_family_vs_severity_side_by_side_combined_sim.png, id=31, 966.447pt 
 x 385.9875pt>
@@ -429,23 +433,22 @@ File: figures/09_family_vs_severity_side_by_side_combined_sim.png Graphic file
 (type png)
 <use figures/09_family_vs_severity_side_by_side_combined_sim.png>
 Package pdftex.def Info: figures/09_family_vs_severity_side_by_side_combined_si
-m.png  used on input line 272.
+m.png  used on input line 275.
 (pdftex.def)             Requested size: 245.71811pt x 98.13397pt.
 
-Underfull \hbox (badness 3189) in paragraph at lines 280--281
+Underfull \hbox (badness 3189) in paragraph at lines 283--284
 []\OT1/ptm/m/n/10 These rec-om-men-da-tions sug-gest that the per-cep-tion
  []
 
 
-Underfull \hbox (badness 1769) in paragraph at lines 285--286
+Underfull \hbox (badness 1769) in paragraph at lines 288--289
 []\OT1/ptm/m/n/10 This pa-per pre-sented a target-oriented bench-mark-ing
  []
 
 [5 <./figures/fig04_following_distribution.png> <./figures/09_family_vs_severit
 y_side_by_side_combined_sim.png>]
-Underfull \hbox (badness 1515) in paragraph at lines 325--326
-[]\OT1/ptm/m/n/8 L. Leal-Taix[]e, A. Mi-lan, I. Reid, S. Roth, and K. Schindler
-,
+Underfull \hbox (badness 1622) in paragraph at lines 328--329
+\OT1/ptm/m/n/8 lenge 2015: To-wards a Bench-mark for Multi-Target Track-ing,''
  []
 
 
@@ -468,11 +471,11 @@ L3 programming layer <2026-01-19>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 3278 strings out of 469006
- 51863 string characters out of 5454813
- 466177 words of memory out of 5000000
- 31960 multiletter control sequences out of 15000+600000
- 666390 words of font info for 113 fonts, out of 8000000 for 9000
+ 3360 strings out of 469006
+ 53023 string characters out of 5454813
+ 467204 words of memory out of 5000000
+ 32039 multiletter control sequences out of 15000+600000
+ 665254 words of font info for 112 fonts, out of 8000000 for 9000
  319 hyphenation exceptions out of 8191
  57i,11n,65p,1601b,321s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi1
@@ -483,7 +486,7 @@ s/cm/cmsy10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/urw/times/
 utmb8a.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/urw/times/utmbi
 8a.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/urw/times/utmr8a.pf
 b></usr/local/texlive/2026basic/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on root.pdf (6 pages, 3382283 bytes).
+Output written on root.pdf (6 pages, 3381217 bytes).
 PDF statistics:
  75 PDF objects out of 1000 (max. 8388607)
  40 compressed objects within 1 object stream

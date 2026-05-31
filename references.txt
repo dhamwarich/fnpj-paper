@@ -13,4 +13,25 @@ J. Cao, J. Pang, X. Weng, Rawal Khirodkar, and K. M. Kitani, “Observation-Cent
 ‌[5]
 Y. Du et al., “StrongSORT: Make DeepSORT Great Again,” IEEE Transactions on Multimedia, pp. 1–14, 2023, doi: https://doi.org/10.1109/tmm.2023.3240881.
 
+‌[6]
+N. Aharon, R. Orfaig, and B.Z. Bobrovsky, “BoT-SORT: Robust Associations Multi-Pedestrian Tracking,” arXiv (Cornell University), Jun. 2022, doi: https://doi.org/10.48550/arxiv.2206.14651.
+
+‌[7]
+L. He, X. Liao, W. Liu, X. Liu, P. Cheng, and T. Mei, “FastReID: A Pytorch Toolbox for General Instance Re-identification,” Proceedings of the 31st ACM International Conference on Multimedia, Oct. 2023, doi: https://doi.org/10.1145/3581783.3613460.
+
+‌[8]
+X. Weng, J. Wang, D. Held, and K. M. Kitani, “3D Multi-Object Tracking: A Baseline and New Evaluation Metrics,” arXiv (Cornell University), Oct. 2020, doi: https://doi.org/10.1109/iros45743.2020.9341164.
+
+‌[9]
+C. R. Qi, H. Su, K. Mo, and Guibas, Leonidas J, “PointNet: Deep Learning on Point Sets for 3D Classification and Segmentation,” arXiv.org, 2016. https://arxiv.org/abs/1612.00593
+
+‌[10]
+K. Bernardin and R. Stiefelhagen, “Evaluating Multiple Object Tracking Performance: The CLEAR MOT Metrics,” EURASIP Journal on Image and Video Processing, vol. 2008, pp. 1–10, 2008, doi: https://doi.org/10.1155/2008/246309.
+
+‌[11]
+J. Luiten et al., “HOTA: A Higher Order Metric for Evaluating Multi-object Tracking,” International Journal of Computer Vision, vol. 129, no. 2, pp. 548–578, Oct. 2020, doi: https://doi.org/10.1007/s11263-020-01375-2.
+
+‌[12]
+L.-T. Laura, M. Anton, R. Ian, R. Stefan, and S. Konrad, “MOTChallenge 2015: Towards a Benchmark for Multi-Target Tracking,” arXiv.org, Apr. 2015, doi: https://doi.org/10.48550/arXiv.1504.01942.
+
 ‌
